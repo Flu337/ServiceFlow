@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ServiceFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <div class="logo">ServiceFlow</div>
+        <div class="nav-tabs">
+          <button
+            onclick="switchTab('services')"
+            id="btn-services"
+            class="tab-btn active"
+          >
+            Услуги
+          </button>
+          <button onclick="switchTab('orders')" id="btn-orders" class="tab-btn">
+            Сделки
+          </button>
+          <button
+            onclick="switchTab('arbitration')"
+            id="btn-arbitration"
+            class="tab-btn"
+          >
+            Арбитраж
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="services" class="tab-content active">
+        <h2>Доступные услуги</h2>
+        <div class="section-desc">
+          Безопасная сделка. Деньги удерживаются системой до проверки
+          результата.
+        </div>
+        <div id="services-list" class="grid"></div>
+      </section>
+
+      <section id="orders" class="tab-content">
+        <h2>Ваши заказы</h2>
+        <div class="section-desc">
+          Мониторинг статуса выполнения и управление escrow-счетом.
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Услуга / Исполнитель</th>
+                <th>Бюджет</th>
+                <th>Статус</th>
+                <th style="text-align: right">Управление</th>
+              </tr>
+            </thead>
+            <tbody id="orders-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="arbitration" class="tab-content">
+        <h2>Панель арбитража</h2>
+        <div class="section-desc">
+          Режим модератора: разрешение открытых споров и распределение
+          замороженных сумм.
+        </div>
+        <div id="disputes-list"></div>
+      </section>
+    </main>
+
+    <div id="rating-modal" class="modal-overlay">
+      <div class="modal">
+        <h3>Принять работу</h3>
+        <p>Деньги будут переведены исполнителю. Пожалуйста, оставьте оценку.</p>
+        <div class="form-group">
+          <label>Оценка контракта</label>
+          <select id="rating-value">
+            <option value="5">★ 5 (Отлично)</option>
+            <option value="4">★ 4 (Хорошо)</option>
+            <option value="3">★ 3 (Удовлетворительно)</option>
+            <option value="2">★ 2 (Плохо)</option>
+            <option value="1">★ 1 (Ужасно)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Комментарий к отзыву</label>
+          <textarea
+            id="rating-comment"
+            rows="3"
+            placeholder="Что вам понравилось или не понравилось?"
+          ></textarea>
+        </div>
+        <div class="modal-actions">
+          <button onclick="closeRatingModal()" class="btn btn-secondary">
+            Отмена
+          </button>
+          <button onclick="submitRating()" class="btn">
+            Подтвердить выплату
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
